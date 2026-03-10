@@ -1,0 +1,191 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 50%, #0f0b1a 0%, #050308 70%);
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+
+.scene {
+  width: 100%;
+  height: 100vh;
+  perspective: 1200px;
+  perspective-origin: 50% 50%;
+  position: relative;
+}
+
+/* Central glow */
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 400px;
+  height: 400px;
+  margin: -200px 0 0 -200px;
+  background: radial-gradient(circle, rgba(120, 80, 255, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.2); opacity: 0.4; }
+}
+
+/* Orbiting containers */
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  transform-style: preserve-3d;
+}
+
+.orbit--slow {
+  animation: orbitY 20s linear infinite;
+}
+
+.orbit--fast {
+  animation: orbitY 12s linear infinite reverse;
+}
+
+.orbit--reverse {
+  animation: orbitY 16s linear infinite;
+  animation-delay: -4s;
+}
+
+@keyframes orbitY {
+  from { transform: translate(-50%, -50%) rotateY(0deg); }
+  to { transform: translate(-50%, -50%) rotateY(360deg); }
+}
+
+/* Cube */
+.cube {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  left: -60px;
+  top: -60px;
+  transform-style: preserve-3d;
+  animation: spinCube 8s ease-in-out infinite;
+}
+
+@keyframes spinCube {
+  0%, 100% { transform: rotateX(-18deg) rotateY(0deg); }
+  25% { transform: rotateX(18deg) rotateY(90deg); }
+  50% { transform: rotateX(-18deg) rotateY(180deg); }
+  75% { transform: rotateX(18deg) rotateY(270deg); }
+}
+
+.face {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(180, 140, 255, 0.6);
+  background: rgba(80, 40, 160, 0.25);
+  backface-visibility: visible;
+  box-shadow: inset 0 0 30px rgba(160, 100, 255, 0.2);
+}
+
+.face--front  { transform: translateZ(60px); }
+.face--back   { transform: rotateY(180deg) translateZ(60px); }
+.face--right  { transform: rotateY(90deg) translateZ(60px); }
+.face--left   { transform: rotateY(-90deg) translateZ(60px); }
+.face--top    { transform: rotateX(90deg) translateZ(60px); }
+.face--bottom { transform: rotateX(-90deg) translateZ(60px); }
+
+/* Ring of orbs */
+.ring {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(70deg) rotateY(0deg);
+  animation: tiltRing 6s ease-in-out infinite;
+}
+
+@keyframes tiltRing {
+  0%, 100% { transform: translate(-50%, -50%) rotateX(70deg) rotateY(0deg); }
+  50% { transform: translate(-50%, -50%) rotateX(70deg) rotateY(180deg); }
+}
+
+.ring span {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: -8px;
+  top: -8px;
+  border-radius: 50%;
+  background: rgba(255, 180, 100, 0.9);
+  box-shadow: 0 0 20px rgba(255, 180, 100, 0.8);
+  animation: ringPulse 2s ease-in-out infinite;
+}
+
+.ring span:nth-child(1) { transform: rotateY(0deg) translateZ(140px); animation-delay: 0s; }
+.ring span:nth-child(2) { transform: rotateY(45deg) translateZ(140px); animation-delay: 0.25s; }
+.ring span:nth-child(3) { transform: rotateY(90deg) translateZ(140px); animation-delay: 0.5s; }
+.ring span:nth-child(4) { transform: rotateY(135deg) translateZ(140px); animation-delay: 0.75s; }
+.ring span:nth-child(5) { transform: rotateY(180deg) translateZ(140px); animation-delay: 1s; }
+.ring span:nth-child(6) { transform: rotateY(225deg) translateZ(140px); animation-delay: 1.25s; }
+.ring span:nth-child(7) { transform: rotateY(270deg) translateZ(140px); animation-delay: 1.5s; }
+.ring span:nth-child(8) { transform: rotateY(315deg) translateZ(140px); animation-delay: 1.75s; }
+
+@keyframes ringPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Pyramid / tetrahedron */
+.pyramid {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  left: -60px;
+  top: -60px;
+  transform-style: preserve-3d;
+  animation: spinPyramid 10s linear infinite;
+}
+
+@keyframes spinPyramid {
+  from { transform: rotateX(-20deg) rotateY(0deg); }
+  to { transform: rotateX(-20deg) rotateY(360deg); }
+}
+
+.pyramid .side {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 70px solid transparent;
+  border-right: 70px solid transparent;
+  border-bottom: 120px solid rgba(100, 220, 200, 0.3);
+  border-bottom-color: rgba(100, 220, 200, 0.35);
+  filter: drop-shadow(0 0 15px rgba(100, 220, 200, 0.4));
+  backface-visibility: visible;
+}
+
+.side--a { transform: translateY(40px) rotateX(-30deg) rotateY(0deg); border-bottom-color: rgba(100, 220, 200, 0.4); }
+.side--b { transform: translateY(40px) rotateX(-30deg) rotateY(90deg); border-bottom-color: rgba(80, 200, 220, 0.35); }
+.side--c { transform: translateY(40px) rotateX(-30deg) rotateY(180deg); border-bottom-color: rgba(120, 240, 200, 0.35); }
+.side--d { transform: translateY(40px) rotateX(-30deg) rotateY(270deg); border-bottom-color: rgba(90, 210, 230, 0.4); }
+
+/* Position orbits at different radii */
+.orbit--slow .cube {
+  transform: translateZ(-80px);
+}
+
+.orbit--fast .ring {
+  transform: translate(-50%, -50%) translateZ(80px) rotateX(70deg) rotateY(0deg);
+}
+
+.orbit--reverse .pyramid {
+  transform: translateZ(-120px);
+}
